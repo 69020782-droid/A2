@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ระบบบริหารจัดการอาหารสุนัข — 1.236 / 1.618</title>
+    <title>ระบบบริหารจัดการอาหารสุนัข — 1.618</title>
     <meta
       name="description"
       content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมแบบจำลองปริมาณอาหารคงเหลือ"
     />
-    <meta property="og:title" content="ระบบบริหารจัดการอาหารสุนัข" />
+    <meta property="og:title" content="ระบบบริหารจัดการอาหารสุนัข — 1.618" />
     <meta
       property="og:description"
       content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมแบบจำลองปริมาณอาหารคงเหลือ"
@@ -22,29 +22,21 @@
       rel="stylesheet"
     />
     <style>
-      /* โครงสร้างขาว-ดำล้วนตามค่าเริ่มต้นของเอกสาร (ไม่ระบุโค้ดสีใด ๆ ทุกหน้า)
-         สัดส่วนตัวอักษรตามตารางสัดส่วนทองคำยอดนิยม 1.236 (0.7639, 1, 1.236, 1.382, 1.5, 1.618, 2, 2.236, 2.618) */
+      /* โครงสร้างขาว-ดำล้วนตามค่าเริ่มต้นของเอกสาร (ไม่ระบุโค้ดสีใด ๆ ทุกหน้า) ตามสัดส่วนทองคำ 1.618 */
       :root {
         --phi: 1.618;
-        --ratio-popular: 1.236;
-
-        /* Typography Scale (Base 1 = 16px) */
-        --fs-0618: 0.618rem;
-        --fs-0764: 0.7639rem; /* 12.22px */
-        --fs-1000: 1rem;      /* 16.00px */
-        --fs-1236: 1.236rem;  /* 19.78px */
-        --fs-1382: 1.382rem;  /* 22.11px */
-        --fs-1500: 1.5rem;    /* 24.00px */
-        --fs-1618: 1.618rem;  /* 25.89px */
-        --fs-2000: 2rem;      /* 32.00px */
-        --fs-2236: 2.236rem;  /* 35.78px */
-        --fs-2618: 2.618rem;  /* 41.89px */
-
-        /* Golden Ratio Spacing */
         --space-xs: 10px;
         --space-sm: 16px;
         --space-md: 26px;
         --space-lg: 42px;
+
+        /* มาตรฐานขนาดตัวอักษร 6 ค่าที่กำหนด */
+        --fs-main: 26px;
+        --fs-sub1: 18.0336px;
+        --fs-sub2: 16.068px;
+        --fs-sub3: 12px;
+        --fs-sub4: 9.168px;
+        --fs-sub5: 5.664px;
       }
 
       * {
@@ -53,15 +45,15 @@
         padding: 0;
       }
 
-      html {
-        font-size: 16px;
+      html,
+      body {
         height: 100%;
       }
 
       body {
         font-family: 'Sarabun', sans-serif;
-        font-size: var(--fs-1000);
-        line-height: var(--phi);
+        font-size: var(--fs-sub2);
+        line-height: 1.5;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
@@ -76,6 +68,48 @@
       h3,
       button {
         font-family: 'Prompt', sans-serif;
+      }
+
+      h1 {
+        font-size: var(--fs-main);
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      input,
+      select,
+      button {
+        font-size: var(--fs-sub2);
+      }
+
+      .fs-main {
+        font-size: var(--fs-main);
+        line-height: 1.25;
+      }
+
+      .fs-sub1 {
+        font-size: var(--fs-sub1);
+        line-height: 1.35;
+      }
+
+      .fs-sub2 {
+        font-size: var(--fs-sub2);
+        line-height: 1.5;
+      }
+
+      .fs-sub3 {
+        font-size: var(--fs-sub3);
+        line-height: 1.45;
+      }
+
+      .fs-sub4 {
+        font-size: var(--fs-sub4);
+        line-height: 1.4;
+      }
+
+      .fs-sub5 {
+        font-size: var(--fs-sub5);
+        line-height: 1.3;
       }
 
       .mono-num {
@@ -120,9 +154,9 @@
       }
 
       .screen-title {
-        font-size: clamp(var(--fs-1382), 2.5vw, var(--fs-1618));
+        font-size: var(--fs-main);
         font-weight: 600;
-        line-height: var(--ratio-popular);
+        line-height: 1.25;
         text-wrap: balance;
       }
 
@@ -131,7 +165,7 @@
         min-height: 44px;
         background: none;
         border: 1.5px solid;
-        font-size: var(--fs-1236);
+        font-size: var(--fs-sub1);
         line-height: 1;
         cursor: pointer;
         display: inline-flex;
@@ -145,9 +179,9 @@
       }
 
       .topbar-action {
-        font-size: var(--fs-1000);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub3);
         font-weight: 500;
+        line-height: 1.45;
         padding: 8px 16px;
         min-height: 44px;
         background: none;
@@ -172,7 +206,7 @@
       .col-stack {
         display: flex;
         flex-direction: column;
-        gap: var(--space-sm);
+        gap: 16px;
       }
 
       @media (max-width: 900px) {
@@ -205,16 +239,9 @@
       }
 
       .welcome-center h1 {
-        font-size: clamp(var(--fs-1618), 3.2vw, var(--fs-2618));
+        font-size: var(--fs-main);
         font-weight: 600;
-        line-height: var(--ratio-popular);
-        text-wrap: balance;
-      }
-
-      .welcome-start-btn {
-        width: 220px;
-        font-size: var(--fs-1236);
-        min-height: 54px;
+        line-height: 1.25;
       }
 
       /* Wireframe Cards & Inputs (No Colors) */
@@ -223,25 +250,11 @@
         width: 100%;
       }
 
-      .wf-card-pad {
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
       .wf-card-head {
         border-bottom: 1.5px solid;
         padding: 14px 18px;
-        font-size: var(--fs-1236);
-        line-height: var(--ratio-popular);
-        font-weight: 600;
-        font-family: 'Prompt', sans-serif;
-      }
-
-      .wf-subhead {
-        font-size: var(--fs-1236);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub1);
+        line-height: 1.35;
         font-weight: 600;
         font-family: 'Prompt', sans-serif;
       }
@@ -252,8 +265,8 @@
         justify-content: space-between;
         padding: 14px 18px;
         min-height: 54px;
-        font-size: var(--fs-1000);
-        line-height: var(--phi);
+        font-size: var(--fs-sub2);
+        line-height: 1.5;
         gap: var(--space-sm);
         border-bottom: 1px solid;
       }
@@ -268,8 +281,8 @@
         background: none;
         padding: 8px 12px;
         font-family: inherit;
-        font-size: var(--fs-1000);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub2);
+        line-height: 1.5;
         min-height: 44px;
         font-variant-numeric: tabular-nums;
       }
@@ -347,8 +360,8 @@
         padding: 12px 24px;
         border: 2px solid;
         background: none;
-        font-size: var(--fs-1000);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub2);
+        line-height: 1.4;
         font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
@@ -377,19 +390,8 @@
       .poka-box {
         border: 1.5px solid;
         padding: 16px 18px;
-        font-size: var(--fs-1000);
-        line-height: var(--phi);
-      }
-
-      .poka-box-alert {
-        border-width: 2px;
-        font-weight: 600;
-      }
-
-      /* Dispense Metric */
-      .dispense-metric {
-        font-size: var(--fs-1382);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub3);
+        line-height: 1.5;
       }
 
       /* Hopper 1.618 Model */
@@ -412,12 +414,19 @@
         flex-direction: column;
       }
 
-      .hopper-pct {
-        font-size: var(--fs-1236);
-        line-height: var(--ratio-popular);
-        font-weight: 600;
-        margin-bottom: 8px;
-        text-align: center;
+      .hopper-tank-body {
+        flex: 1;
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .hopper-ticks {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2px 0;
+        text-align: right;
       }
 
       .chute-tube {
@@ -427,14 +436,6 @@
         padding: 8px;
         display: flex;
         flex-direction: column;
-      }
-
-      .chute-pct {
-        font-size: var(--fs-0764);
-        line-height: var(--ratio-popular);
-        font-weight: 600;
-        margin-bottom: 6px;
-        text-align: center;
       }
 
       .hopper-track {
@@ -455,8 +456,8 @@
         border: 1.5px solid;
         padding: var(--space-md);
         text-align: center;
-        font-size: var(--fs-1000);
-        line-height: var(--phi);
+        font-size: var(--fs-sub3);
+        line-height: 1.45;
         min-height: 340px;
         display: flex;
         flex-direction: column;
@@ -465,12 +466,20 @@
         gap: 14px;
       }
 
+      .camera-meta {
+        width: 100%;
+        max-width: 360px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
       .slider-scale {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: var(--fs-0764);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub4);
+        line-height: 1.4;
       }
 
       /* Modal & Toast */
@@ -512,38 +521,19 @@
         border: 1.5px solid;
         background: none;
         cursor: pointer;
-        font-size: var(--fs-1236);
+        font-size: var(--fs-sub1);
         line-height: 1;
         display: inline-flex;
         align-items: center;
         justify-content: center;
       }
 
-      .hist-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 0;
-        border-bottom: 1px solid;
-        font-size: var(--fs-1000);
-        line-height: var(--phi);
-      }
-
-      .hist-row:last-child {
-        border-bottom: none;
-      }
-
-      .hist-time {
-        font-size: var(--fs-0764);
-        line-height: var(--ratio-popular);
-      }
-
       .toast {
         display: none;
         align-self: flex-end;
         padding: 12px 20px;
-        font-size: var(--fs-1000);
-        line-height: var(--ratio-popular);
+        font-size: var(--fs-sub3);
+        line-height: 1.45;
         border: 2px solid;
         margin-bottom: var(--space-sm);
       }
@@ -562,20 +552,24 @@
   </head>
   <body>
     <main class="page-main">
-      <div id="toast" class="toast" role="status" aria-live="polite">แจ้งเตือน</div>
+      <div id="toast" class="toast fs-sub3" role="status" aria-live="polite">
+        แจ้งเตือน
+      </div>
 
       <!-- หน้า 1: หน้าแรก -->
       <section id="s-welcome" class="screen active" aria-label="หน้าแรก">
         <div class="welcome-stage">
           <div class="welcome-center">
-            <h1>ยินดีต้อนรับเข้าสู่แอปพลิเคชัน</h1>
+            <h1 class="fs-main">ยินดีต้อนรับเข้าสู่แอปพลิเคชัน</h1>
             <button
               type="button"
-              class="wf-btn welcome-start-btn"
+              class="wf-btn fs-sub2"
+              style="width: 220px"
               onclick="go('select')"
             >
               เริ่ม
             </button>
+            <span class="fs-sub5 mono-num">สัดส่วนมาตรฐาน φ 1.618</span>
           </div>
         </div>
       </section>
@@ -586,23 +580,23 @@
           <div class="screen-head-left">
             <button
               type="button"
-              class="back-btn"
+              class="back-btn fs-sub1"
               onclick="go('welcome')"
               aria-label="ย้อนกลับ"
             >
               &#8592;
             </button>
-            <h1 class="screen-title">เลือกข้อมูลสุนัข</h1>
+            <h1 class="screen-title fs-main">เลือกข้อมูลสุนัข</h1>
           </div>
         </div>
 
         <div class="col-stack">
           <div class="wf-card">
-            <div class="wf-row">
+            <div class="wf-row fs-sub2">
               <label for="sel-breed">สายพันธุ์</label>
               <select
                 id="sel-breed"
-                class="wf-select"
+                class="wf-select fs-sub2"
                 onchange="calcSelect()"
               >
                 <option value="ตุ๊กตา">ตุ๊กตา</option>
@@ -612,11 +606,11 @@
               </select>
             </div>
 
-            <div class="wf-row">
+            <div class="wf-row fs-sub2">
               <label for="sel-weight">น้ำหนัก (กิโลกรัม)</label>
               <select
                 id="sel-weight"
-                class="wf-select mono-num"
+                class="wf-select fs-sub2 mono-num"
                 onchange="calcSelect()"
               >
                 <option value="2">2</option>
@@ -628,12 +622,15 @@
               </select>
             </div>
 
-            <div class="wf-row">
-              <label for="sel-food">อาหาร (กรัมต่อวัน)</label>
+            <div class="wf-row fs-sub2">
+              <div style="display: flex; flex-direction: column">
+                <label for="sel-food">อาหาร (กรัมต่อวัน)</label>
+                <span class="fs-sub4 mono-num">ช่วงแนะนำ 50–2,500 กรัม</span>
+              </div>
               <input
                 id="sel-food"
                 type="number"
-                class="wf-input mono-num"
+                class="wf-input fs-sub2 mono-num"
                 style="width: 140px; text-align: right"
                 value="345"
                 min="50"
@@ -642,26 +639,31 @@
               />
             </div>
 
-            <div class="wf-row">
-              <span>กำหนดเวลาเริ่มต้น</span>
+            <div class="wf-row fs-sub2">
+              <div style="display: flex; flex-direction: column">
+                <span>กำหนดเวลาเริ่มต้น</span>
+                <span class="fs-sub4 mono-num">
+                  รูปแบบ 24 ชั่วโมง (00–23 : 00–59)
+                </span>
+              </div>
               <div style="display: flex; gap: 8px; align-items: center">
                 <input
                   id="sel-h"
                   aria-label="ชั่วโมงเริ่มต้น"
                   type="number"
-                  class="wf-input mono-num"
+                  class="wf-input fs-sub2 mono-num"
                   style="width: 72px; text-align: center"
                   value="6"
                   min="0"
                   max="23"
                   oninput="validateSelect()"
                 />
-                <span>:</span>
+                <span class="fs-sub2">:</span>
                 <input
                   id="sel-m"
                   aria-label="นาทีเริ่มต้น"
                   type="number"
-                  class="wf-input mono-num"
+                  class="wf-input fs-sub2 mono-num"
                   style="width: 72px; text-align: center"
                   value="0"
                   min="0"
@@ -674,15 +676,15 @@
 
           <div
             id="sel-err"
-            class="poka-box poka-box-alert"
+            class="poka-box fs-sub3"
             role="alert"
-            style="display: none"
+            style="display: none; border-width: 2px; font-weight: 600"
           ></div>
 
           <button
             id="sel-save"
             type="button"
-            class="wf-btn"
+            class="wf-btn fs-sub2"
             onclick="saveSelect()"
           >
             บันทึก
@@ -696,15 +698,19 @@
           <div class="screen-head-left">
             <button
               type="button"
-              class="back-btn"
+              class="back-btn fs-sub1"
               onclick="go('select')"
               aria-label="ย้อนกลับ"
             >
               &#8592;
             </button>
-            <h1 class="screen-title">หน้าหลัก</h1>
+            <h1 class="screen-title fs-main">หน้าหลัก</h1>
           </div>
-          <button type="button" class="topbar-action" onclick="openHistory()">
+          <button
+            type="button"
+            class="topbar-action fs-sub3"
+            onclick="openHistory()"
+          >
             ประวัติการจ่ายอาหาร
           </button>
         </div>
@@ -712,27 +718,36 @@
         <div class="phi-grid">
           <div class="col-stack">
             <div class="wf-card">
-              <div class="wf-card-head">ข้อมูลสุนัข</div>
-              <div class="wf-row">
-                <span>สายพันธุ์:</span><strong id="h-breed">ตุ๊กตา</strong>
+              <div class="wf-card-head fs-sub1">ข้อมูลสุนัข</div>
+              <div class="wf-row fs-sub2">
+                <span>สายพันธุ์:</span>
+                <strong id="h-breed" class="fs-sub2">ตุ๊กตา</strong>
               </div>
-              <div class="wf-row">
-                <span>น้ำหนัก:</span
-                ><strong id="h-weight" class="mono-num">4 กิโลกรัม</strong>
+              <div class="wf-row fs-sub2">
+                <span>น้ำหนัก:</span>
+                <strong id="h-weight" class="fs-sub2 mono-num">
+                  4 กิโลกรัม
+                </strong>
               </div>
-              <div class="wf-row">
-                <span>ปริมาณอาหาร:</span
-                ><strong id="h-food" class="mono-num">345 กรัมต่อวัน</strong>
+              <div class="wf-row fs-sub2">
+                <span>ปริมาณอาหาร:</span>
+                <strong id="h-food" class="fs-sub2 mono-num">
+                  345 กรัมต่อวัน
+                </strong>
               </div>
             </div>
 
             <div id="h-actions" class="btn-pair-phi">
-              <button type="button" class="wf-btn" onclick="openEdit()">
+              <button
+                type="button"
+                class="wf-btn fs-sub2"
+                onclick="openEdit()"
+              >
                 แก้ไขข้อมูล
               </button>
               <button
                 type="button"
-                class="wf-btn outline"
+                class="wf-btn outline fs-sub2"
                 onclick="toggleDeleteConfirm(true)"
               >
                 ลบข้อมูล
@@ -745,20 +760,20 @@
               role="alertdialog"
               style="display: none"
             >
-              <p style="font-weight: 600; margin-bottom: 10px">
+              <p class="fs-sub2" style="font-weight: 600; margin-bottom: 10px">
                 ยืนยันการลบข้อมูลสุนัขและกลับไปหน้าแรกหรือไม่?
               </p>
               <div class="btn-pair-phi">
                 <button
                   type="button"
-                  class="wf-btn outline"
+                  class="wf-btn outline fs-sub2"
                   onclick="toggleDeleteConfirm(false)"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="button"
-                  class="wf-btn"
+                  class="wf-btn fs-sub2"
                   onclick="confirmDelete()"
                 >
                   ยืนยันลบข้อมูล
@@ -769,32 +784,49 @@
 
           <div class="col-stack">
             <div class="wf-card">
-              <div class="wf-card-head">จ่ายอาหารอัตโนมัติ</div>
-              <div class="wf-row">
-                <span>ครั้งที่ 1:</span
-                ><strong id="h-m1" class="mono-num">06.00</strong>
+              <div class="wf-card-head fs-sub1">จ่ายอาหารอัตโนมัติ</div>
+              <div class="wf-row fs-sub2">
+                <span>ครั้งที่ 1:</span>
+                <strong id="h-m1" class="fs-sub2 mono-num">06.00</strong>
               </div>
-              <div class="wf-row">
-                <span>ครั้งที่ 2:</span
-                ><strong id="h-m2" class="mono-num">14.00</strong>
+              <div class="wf-row fs-sub2">
+                <span>ครั้งที่ 2:</span>
+                <strong id="h-m2" class="fs-sub2 mono-num">14.00</strong>
               </div>
             </div>
 
-            <div class="wf-card wf-card-pad">
-              <strong class="wf-subhead">เมนูใช้งาน</strong>
-              <button type="button" class="wf-btn" onclick="go('dispense')">
+            <div
+              class="wf-card"
+              style="
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+              "
+            >
+              <strong
+                class="fs-sub1"
+                style="font-family: 'Prompt', sans-serif"
+              >
+                เมนูใช้งาน
+              </strong>
+              <button
+                type="button"
+                class="wf-btn fs-sub2"
+                onclick="go('dispense')"
+              >
                 จ่ายอาหาร
               </button>
               <button
                 type="button"
-                class="wf-btn outline"
+                class="wf-btn outline fs-sub2"
                 onclick="go('check')"
               >
                 ตรวจสอบอาหาร
               </button>
               <button
                 type="button"
-                class="wf-btn outline"
+                class="wf-btn outline fs-sub2"
                 onclick="go('camera')"
               >
                 กล้องตรวจสอบชามอาหาร
@@ -810,23 +842,23 @@
           <div class="screen-head-left">
             <button
               type="button"
-              class="back-btn"
+              class="back-btn fs-sub1"
               onclick="tryBackEdit()"
               aria-label="ย้อนกลับ"
             >
               &#8592;
             </button>
-            <h1 class="screen-title">แก้ไขข้อมูล</h1>
+            <h1 class="screen-title fs-main">แก้ไขข้อมูล</h1>
           </div>
         </div>
 
         <div class="col-stack">
           <div class="wf-card">
-            <div class="wf-row">
+            <div class="wf-row fs-sub2">
               <label for="ed-breed">สายพันธุ์</label>
               <select
                 id="ed-breed"
-                class="wf-select"
+                class="wf-select fs-sub2"
                 onchange="dirtyEdit(true)"
               >
                 <option value="ตุ๊กตา">ตุ๊กตา</option>
@@ -836,11 +868,11 @@
               </select>
             </div>
 
-            <div class="wf-row">
+            <div class="wf-row fs-sub2">
               <label for="ed-weight">น้ำหนัก (กิโลกรัม)</label>
               <select
                 id="ed-weight"
-                class="wf-select mono-num"
+                class="wf-select fs-sub2 mono-num"
                 onchange="dirtyEdit(true)"
               >
                 <option value="2">2</option>
@@ -852,12 +884,15 @@
               </select>
             </div>
 
-            <div class="wf-row">
-              <label for="ed-food">อาหาร (กรัม)</label>
+            <div class="wf-row fs-sub2">
+              <div style="display: flex; flex-direction: column">
+                <label for="ed-food">อาหาร (กรัม)</label>
+                <span class="fs-sub4 mono-num">ช่วงแนะนำ 50–2,500 กรัม</span>
+              </div>
               <input
                 id="ed-food"
                 type="number"
-                class="wf-input mono-num"
+                class="wf-input fs-sub2 mono-num"
                 style="width: 140px; text-align: right"
                 value="345"
                 min="50"
@@ -869,9 +904,9 @@
 
           <div
             id="ed-err"
-            class="poka-box poka-box-alert"
+            class="poka-box fs-sub3"
             role="alert"
-            style="display: none"
+            style="display: none; border-width: 2px; font-weight: 600"
           ></div>
 
           <div
@@ -880,20 +915,20 @@
             role="alertdialog"
             style="display: none"
           >
-            <p style="font-weight: 600; margin-bottom: 10px">
+            <p class="fs-sub2" style="font-weight: 600; margin-bottom: 10px">
               มีข้อมูลที่ยังไม่บันทึก ต้องการออกจากหน้านี้หรือไม่?
             </p>
             <div class="btn-pair-phi">
               <button
                 type="button"
-                class="wf-btn"
+                class="wf-btn fs-sub2"
                 onclick="document.getElementById('ed-unsaved').style.display='none'"
               >
                 แก้ไขต่อ
               </button>
               <button
                 type="button"
-                class="wf-btn outline"
+                class="wf-btn outline fs-sub2"
                 onclick="discardEdit()"
               >
                 ละทิ้งการแก้ไข
@@ -904,7 +939,7 @@
           <button
             id="ed-save"
             type="button"
-            class="wf-btn"
+            class="wf-btn fs-sub2"
             onclick="saveEdit()"
           >
             บันทึก
@@ -918,23 +953,27 @@
           <div class="screen-head-left">
             <button
               type="button"
-              class="back-btn"
+              class="back-btn fs-sub1"
               onclick="go('home')"
               aria-label="ย้อนกลับ"
             >
               &#8592;
             </button>
-            <h1 class="screen-title">จ่ายอาหาร</h1>
+            <h1 class="screen-title fs-main">จ่ายอาหาร</h1>
           </div>
-          <button type="button" class="topbar-action" onclick="go('check')">
+          <button
+            type="button"
+            class="topbar-action fs-sub3"
+            onclick="go('check')"
+          >
             ตรวจสอบอาหาร
           </button>
         </div>
 
         <div class="col-stack">
           <div class="wf-card">
-            <div class="wf-card-head">เลือกรูปแบบการจ่ายอาหาร</div>
-            <label class="wf-row" style="cursor: pointer">
+            <div class="wf-card-head fs-sub1">เลือกรูปแบบการจ่ายอาหาร</div>
+            <label class="wf-row fs-sub2" style="cursor: pointer">
               <span>กำหนดเอง</span>
               <input
                 id="radio-manual"
@@ -944,7 +983,7 @@
                 onchange="setMode('manual')"
               />
             </label>
-            <label class="wf-row" style="cursor: pointer">
+            <label class="wf-row fs-sub2" style="cursor: pointer">
               <span>อัตโนมัติ</span>
               <input
                 id="radio-auto"
@@ -955,17 +994,25 @@
             </label>
           </div>
 
-          <div id="box-manual" class="wf-card wf-card-pad">
+          <div
+            id="box-manual"
+            class="wf-card"
+            style="
+              padding: 20px;
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+            "
+          >
             <div
               style="
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                gap: 16px;
               "
             >
-              <label for="d-range">ปริมาณที่ต้องการจ่าย</label>
-              <strong id="d-val" class="mono-num dispense-metric">172 กรัม</strong>
+              <label for="d-range" class="fs-sub2">ปริมาณที่ต้องการจ่าย</label>
+              <strong id="d-val" class="fs-sub1 mono-num">172 กรัม</strong>
             </div>
 
             <input
@@ -977,27 +1024,27 @@
               oninput="updateDispense()"
             />
 
-            <div class="slider-scale mono-num">
+            <div class="slider-scale fs-sub4 mono-num">
               <span>10 กรัม</span>
               <span id="d-remain-hint">คงเหลือในถัง 6,241 กรัม</span>
               <span>500 กรัม</span>
             </div>
 
-            <div id="d-warn" class="poka-box" style="display: none">
+            <div id="d-warn" class="poka-box fs-sub3" style="display: none">
               ปริมาณนี้เกินอาหารแนะนำต่อวัน กรุณาตรวจสอบก่อนสั่งจ่าย
             </div>
 
             <div
               id="d-lock-warn"
-              class="poka-box poka-box-alert"
+              class="poka-box fs-sub3"
               role="alert"
-              style="display: none"
+              style="display: none; border-width: 2px; font-weight: 600"
             ></div>
 
             <button
               id="d-btn"
               type="button"
-              class="wf-btn"
+              class="wf-btn fs-sub2"
               onclick="dispenseNow()"
             >
               สั่งจ่ายอาหาร
@@ -1006,16 +1053,26 @@
 
           <div
             id="box-auto"
-            class="wf-card wf-card-pad"
-            style="display: none"
+            class="wf-card"
+            style="
+              padding: 20px;
+              display: none;
+              flex-direction: column;
+              gap: 12px;
+            "
           >
-            <p class="wf-subhead">จ่ายอาหารตามเวลาอัตโนมัติ</p>
-            <p id="d-auto-desc">
+            <p
+              class="fs-sub1"
+              style="font-weight: 600; font-family: 'Prompt', sans-serif"
+            >
+              จ่ายอาหารตามเวลาอัตโนมัติ
+            </p>
+            <p id="d-auto-desc" class="fs-sub3">
               ระบบทำงานวันละ 2 ครั้ง เวลา 06.00 น. และ 14.00 น. ตามที่ตั้งค่าไว้
             </p>
             <button
               type="button"
-              class="wf-btn"
+              class="wf-btn fs-sub2"
               onclick="toast('เปิดใช้งานโหมดอัตโนมัติแล้ว')"
             >
               ยืนยันโหมดอัตโนมัติ
@@ -1030,34 +1087,60 @@
           <div class="screen-head-left">
             <button
               type="button"
-              class="back-btn"
+              class="back-btn fs-sub1"
               onclick="go('home')"
               aria-label="ย้อนกลับ"
             >
               &#8592;
             </button>
-            <h1 class="screen-title">ตรวจสอบอาหาร</h1>
+            <h1 class="screen-title fs-main">ตรวจสอบอาหาร</h1>
           </div>
-          <button type="button" class="topbar-action" onclick="openHistory()">
+          <button
+            type="button"
+            class="topbar-action fs-sub3"
+            onclick="openHistory()"
+          >
             ดูประวัติ
           </button>
         </div>
 
         <div class="phi-grid">
           <div class="hopper-panel">
-            <strong class="wf-subhead" style="text-align: center"
-              >แบบจำลองถังและหลอดจ่ายอาหาร (สัดส่วน 1.618)</strong
+            <strong
+              class="fs-sub1"
+              style="font-family: 'Prompt', sans-serif; text-align: center"
             >
+              แบบจำลองถังและหลอดจ่ายอาหาร (สัดส่วน 1.618)
+            </strong>
 
             <div class="hopper-tank">
-              <div id="c-pct" class="mono-num hopper-pct">78%</div>
-              <div class="hopper-track">
-                <div id="c-bar" class="hopper-fill" style="height: 78%"></div>
+              <div
+                id="c-pct"
+                class="fs-sub3 mono-num"
+                style="font-weight: 600; margin-bottom: 8px; text-align: center"
+              >
+                78%
+              </div>
+              <div class="hopper-tank-body">
+                <div class="hopper-ticks">
+                  <span class="fs-sub5 mono-num">100%</span>
+                  <span class="fs-sub5 mono-num">50%</span>
+                  <span class="fs-sub5 mono-num">0%</span>
+                </div>
+                <div class="hopper-track">
+                  <div id="c-bar" class="hopper-fill" style="height: 78%"></div>
+                </div>
               </div>
             </div>
 
             <div class="chute-tube">
-              <div id="c-chute-pct" class="mono-num chute-pct">100%</div>
+              <div
+                id="c-chute-pct"
+                class="fs-sub4 mono-num"
+                style="font-weight: 600; margin-bottom: 6px; text-align: center"
+              >
+                100%
+              </div>
               <div class="hopper-track">
                 <div
                   id="c-chute-bar"
@@ -1065,29 +1148,35 @@
                   style="height: 100%"
                 ></div>
               </div>
+              <span
+                class="fs-sub5"
+                style="margin-top: 4px; text-align: center"
+              >
+                ท่อจ่าย
+              </span>
             </div>
           </div>
 
           <div class="col-stack">
             <div class="wf-card">
-              <div class="wf-card-head">ปริมาณอาหารในระบบ</div>
-              <div class="wf-row">
-                <span>ถังอาหารคงเหลือ</span
-                ><strong id="c-rem" class="mono-num">6241 กรัม</strong>
+              <div class="wf-card-head fs-sub1">ปริมาณอาหารในระบบ</div>
+              <div class="wf-row fs-sub2">
+                <span>ถังอาหารคงเหลือ</span>
+                <strong id="c-rem" class="fs-sub2 mono-num">6241 กรัม</strong>
               </div>
-              <div class="wf-row">
-                <span>ปริมาณอาหารที่จ่ายแล้ว</span
-                ><strong id="c-used" class="mono-num">1759 กรัม</strong>
+              <div class="wf-row fs-sub2">
+                <span>ปริมาณอาหารที่จ่ายแล้ว</span>
+                <strong id="c-used" class="fs-sub2 mono-num">1759 กรัม</strong>
               </div>
-              <div class="wf-row">
-                <span>ความจุถังทั้งหมด</span
-                ><strong class="mono-num">8000 กรัม</strong>
+              <div class="wf-row fs-sub2">
+                <span>ความจุถังทั้งหมด</span>
+                <strong class="fs-sub2 mono-num">8000 กรัม</strong>
               </div>
             </div>
 
             <button
               type="button"
-              class="wf-btn outline"
+              class="wf-btn outline fs-sub2"
               onclick="refillHopper()"
             >
               เติมอาหารเต็มถัง (8,000 กรัม)
@@ -1102,18 +1191,22 @@
           <div class="screen-head-left">
             <button
               type="button"
-              class="back-btn"
+              class="back-btn fs-sub1"
               onclick="go('home')"
               aria-label="ย้อนกลับ"
             >
               &#8592;
             </button>
-            <h1 class="screen-title">กล้องตรวจสอบชามอาหาร</h1>
+            <h1 class="screen-title fs-main">กล้องตรวจสอบชามอาหาร</h1>
           </div>
         </div>
 
         <div class="phi-grid">
-          <div class="camera-surface">
+          <div class="camera-surface fs-sub3">
+            <div class="camera-meta">
+              <span class="fs-sub5 mono-num">01</span>
+              <span class="fs-sub5 mono-num">φ 1.618</span>
+            </div>
             <svg
               viewBox="0 0 360 190"
               style="width: 100%; max-width: 360px; height: auto"
@@ -1203,28 +1296,35 @@
                 stroke-width="2"
               />
             </svg>
-            <strong class="wf-subhead">พื้นที่แสดงภาพกล้องสด</strong>
-            <span>จุดปล่อยอาหารที่ 1</span>
+            <strong class="fs-sub1" style="font-family: 'Prompt', sans-serif">
+              พื้นที่แสดงภาพกล้องสด
+            </strong>
+            <span class="fs-sub3">จุดปล่อยอาหารที่ 1</span>
           </div>
 
           <div class="col-stack">
             <div class="wf-card">
-              <div class="wf-card-head">การควบคุมกล้อง</div>
-              <div class="wf-row">
-                <span>สถานะจุดปล่อย</span><strong>จุดที่ 1</strong>
+              <div class="wf-card-head fs-sub1">การควบคุมกล้อง</div>
+              <div class="wf-row fs-sub2">
+                <span>สถานะจุดปล่อย</span>
+                <strong class="fs-sub2">จุดที่ 1</strong>
               </div>
-              <div class="wf-row">
-                <span>ภาพที่บันทึก</span
-                ><strong id="cam-count" class="mono-num">0 ภาพ</strong>
+              <div class="wf-row fs-sub2">
+                <span>ภาพที่บันทึก</span>
+                <strong id="cam-count" class="fs-sub2 mono-num">0 ภาพ</strong>
               </div>
             </div>
 
-            <button type="button" class="wf-btn" onclick="captureCamera()">
+            <button
+              type="button"
+              class="wf-btn fs-sub2"
+              onclick="captureCamera()"
+            >
               ถ่ายภาพตรวจสอบ
             </button>
 
             <div id="cam-snaps-card" class="wf-card" style="display: none">
-              <div class="wf-card-head">รายการภาพที่บันทึก</div>
+              <div class="wf-card-head fs-sub1">รายการภาพที่บันทึก</div>
               <div id="cam-snaps-list"></div>
             </div>
           </div>
@@ -1243,12 +1343,16 @@
     >
       <div class="modal-card">
         <div class="modal-header">
-          <strong id="hist-modal-title" class="wf-subhead"
-            >ประวัติการจ่ายอาหาร</strong
+          <strong
+            id="hist-modal-title"
+            class="fs-sub1"
+            style="font-family: 'Prompt', sans-serif"
           >
+            ประวัติการจ่ายอาหาร
+          </strong>
           <button
             type="button"
-            class="modal-close"
+            class="modal-close fs-sub1"
             aria-label="ปิดหน้าต่างประวัติ"
             onclick="closeHistory()"
           >
@@ -1588,11 +1692,11 @@
             .slice(0, 4)
             .map(
               (s, idx) =>
-                '<div class="wf-row">' +
+                '<div class="wf-row fs-sub3">' +
                 '<span>ภาพตรวจสอบ #' +
                 (app.snapshots.length - idx) +
                 '</span>' +
-                '<span class="mono-num">' +
+                '<span class="fs-sub4 mono-num">' +
                 s.capturedAt +
                 '</span></div>'
             )
@@ -1618,18 +1722,18 @@
         const list = document.getElementById('hist-list');
         if (app.logs.length === 0) {
           list.innerHTML =
-            '<p style="padding:16px 0;">ยังไม่มีประวัติการจ่ายอาหาร</p>';
+            '<p class="fs-sub3" style="padding:16px 0;">ยังไม่มีประวัติการจ่ายอาหาร</p>';
         } else {
           list.innerHTML = app.logs
             .map(
               (l) =>
-                '<div class="hist-row">' +
-                '<div><strong>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid;">' +
+                '<div><strong class="fs-sub2" style="display:block;">' +
                 l.mode +
-                '</strong><div class="hist-time">' +
+                '</strong><div class="fs-sub4">' +
                 l.time +
                 '</div></div>' +
-                '<strong class="mono-num">' +
+                '<strong class="fs-sub2 mono-num">' +
                 l.grams +
                 ' กรัม</strong></div>'
             )
